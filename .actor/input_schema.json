@@ -1,0 +1,85 @@
+{
+  "title": "Podcast Directory and Host Contact Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchKeywords": {
+      "title": "Search Keywords",
+      "type": "array",
+      "description": "Keywords or niches to search on Apple Podcasts (e.g., saas, b2b marketing, ai startups, real estate, ecommerce).",
+      "editor": "stringList",
+      "default": ["saas", "b2b marketing", "ai startups"],
+      "prefill": ["saas", "b2b marketing", "ai startups"]
+    },
+    "podcastIdsOrUrls": {
+      "title": "Direct Apple Podcasts URLs or IDs (Optional)",
+      "type": "array",
+      "description": "Optional list of direct podcasts.apple.com URLs or numeric podcast IDs to look up.",
+      "editor": "stringList",
+      "default": []
+    },
+    "country": {
+      "title": "Podcast Storefront Country",
+      "type": "string",
+      "description": "Target Apple Podcasts country storefront.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "gb", "ca", "au", "de", "fr", "es", "nl", "se", "sg", "jp", "br", "mx"],
+      "enumTitles": [
+        "United States (us)",
+        "United Kingdom (gb)",
+        "Canada (ca)",
+        "Australia (au)",
+        "Germany (de)",
+        "France (fr)",
+        "Spain (es)",
+        "Netherlands (nl)",
+        "Sweden (se)",
+        "Singapore (sg)",
+        "Japan (jp)",
+        "Brazil (br)",
+        "Mexico (mx)"
+      ]
+    },
+    "minEpisodes": {
+      "title": "Minimum Episode Count",
+      "type": "integer",
+      "description": "Filter out podcasts with fewer published episodes than this threshold (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "activeWithinDays": {
+      "title": "Active Within Last N Days",
+      "type": "integer",
+      "description": "Only include podcasts that published a new episode within the last N days to exclude inactive shows (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "enrichFromRss": {
+      "title": "Enrich Host Email and Metadata From RSS Feed",
+      "type": "boolean",
+      "description": "Stream the header of each podcast RSS feed to extract host contact emails, show websites, languages, and latest episode headlines.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "onlyWithEmail": {
+      "title": "Only Podcasts With Host Email",
+      "type": "boolean",
+      "description": "Return only podcasts where a public host or producer email address is detected in the RSS feed.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum Podcasts to Extract",
+      "type": "integer",
+      "description": "Maximum number of unique podcast records to output.",
+      "editor": "number",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "title": "Podcast Profiles and Host Contacts",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "podcastName",
+          "hostName",
+          "hostEmail",
+          "websiteUrl",
+          "primaryGenre",
+          "episodeCount",
+          "latestEpisodeDate",
+          "language",
+          "feedUrl",
+          "applePodcastsUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
